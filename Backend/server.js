@@ -17,9 +17,9 @@ const PORT = process.env.PORT || 3000;
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-mongoose
-  .connect("mongodb://127.0.0.1:27017/Ecommerce")
-  .then(() => console.log("Connected to DB!"));
+const dbUrl = process.env.ATLASDB_URL;
+
+mongoose.connect(dbUrl).then(() => console.log("Connected to DB!"));
 
 const sessionOptions = {
   secret: "Hammad",
@@ -56,6 +56,4 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server is connected to PORT ${PORT}`);
-});
+export default app;

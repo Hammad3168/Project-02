@@ -94,7 +94,7 @@ export function Navbaar() {
             inline
             label={
               <img
-                src={user?.profileImage.url || defaultProfile}
+                src={user?.profileImage?.url || defaultProfile}
                 alt="User Profile"
                 className="w-12 h-12 rounded-full object-cover"
               />

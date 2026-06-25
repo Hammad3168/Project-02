@@ -577,7 +577,7 @@ export default function App() {
       </aside>
 
       {/* Main Content */}
-      <main className="min-h-screen md:pl-64 pt-20 md:pt-4">
+      <main className="min-h-screen md:pl-64  md:pt-4">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 pb-8">
           <div className="rounded-lg bg-white p-3 shadow-sm md:p-6">
             {renderContent()}
