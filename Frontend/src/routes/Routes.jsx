@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import Home from "../pages/Home.jsx";
 import { Signup } from "../pages/Signup.jsx";
+import { VerifyEmail } from "../pages/VerifyEmail.jsx";
 import Login from "../pages/Login.jsx";
 import AdminDashboard from "../pages/Dashboard.jsx";
 import ForgotPassword from "../pages/ForgotPassword.jsx";
@@ -21,6 +22,7 @@ function Routers() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/signup" element={<Signup />} />
+      <Route path="/verify-email" element={<VerifyEmail />} />
       <Route path="/login" element={<Login />} />
       <Route path="/add-cart" element={<AddCart />} />
       <Route path="/favorites" element={<Favorite />} />

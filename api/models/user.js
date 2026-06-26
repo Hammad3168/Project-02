@@ -27,7 +27,10 @@ const userSchema = mongoose.Schema(
     phoneNo: {
       type: String,
     },
-
+    createdAt: {
+      type: Date,
+      default: Date.now,
+    },
     favorites: [
       {
         type: Schema.Types.ObjectId,
@@ -42,11 +45,16 @@ const userSchema = mongoose.Schema(
   { timestamps: true },
 );
 
+// Auto delete unverified users after 24 hours
+userSchema.index(
+  { createdAt: 1 },
+  {
+    expireAfterSeconds: 86400,
+    partialFilterExpression: { isVarified: false },
+  },
+);
+
 const passportLocalMongoose = PLM.default || PLM;
 
 userSchema.plugin(passportLocalMongoose);
 export const User = mongoose.model("User", userSchema);
-
-// mongoose
-//   .connect("mongodb://127.0.0.1:27017/Ecommerce")
-//   .then(() => console.log("Connected to DB!"));

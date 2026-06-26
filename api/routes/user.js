@@ -2,6 +2,7 @@ import express from "express";
 
 import {
   addFavorite,
+  checkVerificationStatus,
   editProfile,
   forgetPassword,
   getAllUsers,
@@ -11,6 +12,7 @@ import {
   resendOtp,
   resetPassword,
   signup,
+  verifyEmailByEmail,
   verifyOtp,
 } from "../controllers/userController.js";
 import { upload } from "../cloudinary/multerCloudinary.js";
@@ -35,8 +37,14 @@ router.post("/signup", signup);
 // verifly-otp route
 router.post("/verify-otp", verifyOtp);
 
+// verify email by email (for users who didn't verify on signup page)
+router.post("/verify-email", verifyEmailByEmail);
+
 // resend-otp route
 router.post("/resend-otp", resendOtp);
+
+// check verification status
+router.post("/check-verification", checkVerificationStatus);
 
 // login route
 router.post("/login", login);

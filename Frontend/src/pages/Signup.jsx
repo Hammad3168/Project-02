@@ -138,6 +138,12 @@ export function Signup() {
                   Login
                 </Link>
               </div>
+              <div className="text-[12px] text-center text-gray-600">
+                Forgot to verify?{" "}
+                <Link className="text-blue-600 hover:underline" to={"/verify-email"}>
+                  Verify Now
+                </Link>
+              </div>
 
               <Button type="submit" disabled={loading}>
                 {loading ? (

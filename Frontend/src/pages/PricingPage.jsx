@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Footers } from "../components/Footer.jsx";
 
 import {
   FaRocket,
@@ -80,12 +81,11 @@ const PricingPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-tr from-teal-50 via-slate-50 to-cyan-50 font-sans text-slate-800 flex flex-col justify-between relative overflow-hidden">
+    <div className="min-h-screen  bg-gradient-to-tr from-teal-50 via-slate-50 to-cyan-50 font-sans text-slate-800 flex flex-col justify-between relative overflow-hidden">
       {/* Decorative Background Shapes */}
       <div className="absolute top-0 left-0 w-64 h-64 border-[30px] border-teal-100/40 rounded-full -translate-x-1/2 -translate-y-1/2 rotate-45 pointer-events-none hidden md:block" />
-      <div className="absolute bottom-0 right-0 w-80 h-80 border-[40px] border-cyan-100/40 rounded-3xl translate-x-1/3 translate-y-1/3 rotate-12 pointer-events-none hidden md:block" />
-
-      <div className="max-w-7xl mx-auto mt-5 sm:px-6 lg:px-8 w-full z-10">
+      <div className="absolute bottom-0 right-0 w-80 h-80 border-[40px] border-cyan-100/80 rounded-3xl translate-x-1/3 translate-y-1/3 rotate-12 pointer-events-none hidden md:block" />
+      <div className="max-w-7xl mx-auto mt-5 mb-10 sm:px-6 lg:px-8 w-full z-10">
         {/* Header */}
         <div className="text-center mb-5">
           <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-2">
@@ -97,7 +97,7 @@ const PricingPage = () => {
         </div>
 
         {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 m-5 md:grid-cols-3 gap-8 items-stretch max-w-5xl mx-auto">
           {plans.map((plan, index) => (
             <div
               key={index}
@@ -213,17 +213,8 @@ const PricingPage = () => {
           </div>
         </div>
       </div>
-
       {/* Footer */}
-      <footer className="w-full bg-white/80 backdrop-blur-sm border-t border-slate-200/60 mt-16 py-4 px-6 text-xs md:text-sm text-slate-500 flex flex-col md:flex-row justify-between items-center gap-4 z-10">
-        <div className="flex gap-4 text-slate-400 text-lg">
-          <span className="hover:text-teal-600 cursor-pointer">🌐</span>
-          <span className="hover:text-teal-600 cursor-pointer">📸</span>
-          <span className="hover:text-teal-600 cursor-pointer">💼</span>
-          <span className="hover:text-teal-600 cursor-pointer">🎥</span>
-        </div>
-        <div>© 2026 UrbanWear. All Rights Reserved.</div>
-      </footer>
+      <Footers />
     </div>
   );
 };

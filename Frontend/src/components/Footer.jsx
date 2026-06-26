@@ -18,7 +18,7 @@ export function Footers() {
   return (
     <Footer>
       <div className="w-full border border-gray-300">
-        <div className="grid w-full grid-cols-2 gap-8 px-6 py-8 md:grid-cols-4">
+        <div className="grid w-full grid-cols-2 gap-8 px-6 py-8 md:grid-cols-3">
           <div>
             <FooterTitle title="Company" />
             <FooterLinkGroup col>
@@ -28,7 +28,7 @@ export function Footers() {
               <FooterLink href="#">Blog</FooterLink>
             </FooterLinkGroup>
           </div>
-          <div>
+          <div className="hidden md:block">
             <FooterTitle title="help center" />
             <FooterLinkGroup col>
               <FooterLink href="#">Discord Server</FooterLink>
@@ -37,6 +37,7 @@ export function Footers() {
               <FooterLink href="#">Contact Us</FooterLink>
             </FooterLinkGroup>
           </div>
+
           <div>
             <FooterTitle title="legal" />
             <FooterLinkGroup col>
@@ -45,18 +46,9 @@ export function Footers() {
               <FooterLink href="#">Terms &amp; Conditions</FooterLink>
             </FooterLinkGroup>
           </div>
-          <div>
-            <FooterTitle title="download" />
-            <FooterLinkGroup col>
-              <FooterLink href="#">iOS</FooterLink>
-              <FooterLink href="#">Android</FooterLink>
-              <FooterLink href="#">Windows</FooterLink>
-              <FooterLink href="#">MacOS</FooterLink>
-            </FooterLinkGroup>
-          </div>
         </div>
         <div className="w-full bg-gray-700 px-4 py-6 sm:flex sm:items-center sm:justify-between">
-          <FooterCopyright href="#" by="Flowbite™" year={2022} />
+          <FooterCopyright href="#" by="Flowbite™" year={2026} />
           <div className="mt-4 flex space-x-6 sm:mt-0 sm:justify-center">
             <FooterIcon href="#" icon={BsFacebook} />
             <FooterIcon href="#" icon={BsInstagram} />

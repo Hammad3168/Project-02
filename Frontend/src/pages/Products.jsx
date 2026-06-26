@@ -2,44 +2,101 @@ import { ProductCards } from "../components/HomeProducts.jsx";
 import { Navbaar } from "../components/Navbar.jsx";
 import { Footers } from "../components/Footer.jsx";
 import axios from "axios";
-import { useContext } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { UserContext } from "../UserContext.jsx";
-import { useState } from "react";
 import { toast } from "react-toastify";
-import { useEffect } from "react";
 
 function Products() {
-  const [selectBrand, setSelectBrand] = useState([]);
+  const [selectedBrands, setSelectedBrands] = useState([]);
   const [filterProduct, setFilterProduct] = useState([]);
+  const [priceLimits, setPriceLimits] = useState({ min: 0, max: 0 });
+  const [priceFilter, setPriceFilter] = useState({ min: 0, max: 0 });
+
+  const { products } = useContext(UserContext);
+
+  const uniqueBrands = useMemo(() => {
+    if (!products) return [];
+    return [...new Set(products.map((item) => item.brand))];
+  }, [products]);
+
+  const brandCounts = useMemo(() => {
+    if (!products) return {};
+    return products.reduce((counts, item) => {
+      counts[item.brand] = (counts[item.brand] || 0) + 1;
+      return counts;
+    }, {});
+  }, [products]);
+
+  const hasActiveFilter =
+    selectedBrands.length > 0 ||
+    (priceLimits.min !== 0 &&
+      priceLimits.max !== 0 &&
+      (priceFilter.min > priceLimits.min || priceFilter.max < priceLimits.max));
 
   const fetchFilterProducts = async () => {
     try {
-      const res = await axios.get(
-        `/api/v1/products/filter?brand=${selectBrand}`,
-      );
+      const params = new URLSearchParams();
+
+      if (selectedBrands.length) {
+        params.set("brand", selectedBrands.join(","));
+      }
+      if (priceFilter.min > priceLimits.min) {
+        params.set("minPrice", priceFilter.min.toString());
+      }
+      if (priceFilter.max < priceLimits.max) {
+        params.set("maxPrice", priceFilter.max.toString());
+      }
+
+      if (!params.toString()) {
+        setFilterProduct([]);
+        return;
+      }
+
+      const url = `/api/v1/products/filter?${params.toString()}`;
+      const res = await axios.get(url);
       if (res.data.success) {
         setFilterProduct(res.data.filterdProducts);
       }
     } catch (error) {
-      const errorMsg = error.response?.data?.message || "Somting went worng";
+      const errorMsg = error.response?.data?.message || "Something went wrong";
       toast.error(errorMsg);
     }
   };
+
   useEffect(() => {
+    if (!products || products.length === 0) return;
+
+    const prices = products.map((item) => item.price || 0);
+    const min = Math.min(...prices);
+    const max = Math.max(...prices);
+
+    setPriceLimits({ min, max });
+    setPriceFilter((prev) => ({
+      min: prev.min === 0 && prev.max === 0 ? min : Math.max(min, prev.min),
+      max: prev.min === 0 && prev.max === 0 ? max : Math.min(max, prev.max),
+    }));
+  }, [products]);
+
+  useEffect(() => {
+    if (!products) return;
     fetchFilterProducts();
-  }, [selectBrand]);
-  const handleClick = (e) => {
+  }, [selectedBrands, priceFilter, products]);
+
+  const handleBrandChange = (e) => {
     const { value, checked } = e.target;
-    if (checked) {
-      setSelectBrand((prev) => [...prev, value]);
-      console.log(`selected value: ${value}`);
-    } else {
-      setSelectBrand((prev) => prev.filter((brand) => brand !== value));
-      console.log(`remove value: ${value}`);
-    }
+    setSelectedBrands((prev) =>
+      checked ? [...prev, value] : prev.filter((brand) => brand !== value),
+    );
   };
 
-  const { products } = useContext(UserContext);
+  const resetBrandFilter = () => setSelectedBrands([]);
+  const resetPriceFilter = () => setPriceFilter(priceLimits);
+  const resetAllFilters = () => {
+    setSelectedBrands([]);
+    setPriceFilter(priceLimits);
+    setFilterProduct([]);
+  };
+
   return (
     <div>
       <Navbaar />
@@ -63,36 +120,41 @@ function Products() {
                   <h3 className="font-bold text-xs uppercase tracking-widest text-gray-900">
                     Brand
                   </h3>
-                  <button className="text-[10px] text-gray-400 underline uppercase">
+                  <button
+                    type="button"
+                    onClick={resetBrandFilter}
+                    className="text-[10px] text-gray-400 underline uppercase"
+                  >
                     Reset
                   </button>
                 </div>
 
                 <div className="space-y-3">
-                  {products?.map((item) => (
+                  {uniqueBrands?.map((brand) => (
                     <label
-                      key={item._id}
+                      key={brand}
                       className="flex items-center justify-between cursor-pointer group"
                     >
                       <div className="flex items-center gap-3">
                         <input
                           type="checkbox"
-                          value={item.brand}
-                          onChange={handleClick}
+                          value={brand}
+                          checked={selectedBrands.includes(brand)}
+                          onChange={handleBrandChange}
                           className="w-4 h-4 accent-black border-gray-300 rounded"
                         />
                         <span
                           className={
-                            selectBrand.includes(item.brand)
+                            selectedBrands.includes(brand)
                               ? "font-bold text-black"
                               : "text-gray-500"
                           }
                         >
-                          {item.brand}
+                          {brand}
                         </span>
                       </div>
                       <span className="text-xs text-gray-400">
-                        {products.length}
+                        {brandCounts[brand] || 0}
                       </span>
                     </label>
                   ))}
@@ -149,28 +211,66 @@ function Products() {
               {/* Price Range Section */}
               <div>
                 <div className="flex justify-between items-center mb-6">
-                  <h3 className="font-bold text-xs uppercase tracking-widest text-gray-900">
-                    Price
-                  </h3>
-                  <button className="text-[10px] text-gray-400 underline uppercase">
+                  <div>
+                    <h3 className="font-bold text-xs uppercase tracking-widest text-gray-900">
+                      Price
+                    </h3>
+                    <p className="text-[10px] text-gray-500">
+                      {priceFilter.min} - {priceFilter.max} PKR
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={resetPriceFilter}
+                    className="text-[10px] text-gray-400 underline uppercase"
+                  >
                     Reset
                   </button>
                 </div>
 
-                <div className="px-1">
-                  {/* Custom Slider Track */}
-                  <div className="h-[2px] bg-gray-200 relative mb-4">
-                    <div className="absolute h-full w-1/2 bg-black left-[10%]"></div>
-                    {/* Knobs */}
-                    <div className="absolute w-3 h-3 bg-black rounded-full -top-1 left-[10%] border-2 border-white shadow-sm"></div>
-                    <div className="absolute w-3 h-3 bg-black rounded-full -top-1 left-[60%] border-2 border-white shadow-sm"></div>
+                <div className="px-1 space-y-4">
+                  <div>
+                    <label className="text-[10px] text-gray-500 uppercase">
+                      Minimum
+                    </label>
+                    <input
+                      type="range"
+                      min={priceLimits.min}
+                      max={priceLimits.max}
+                      value={priceFilter.min}
+                      onChange={(e) => {
+                        const value = Number(e.target.value);
+                        setPriceFilter((prev) => ({
+                          ...prev,
+                          min: Math.min(value, prev.max),
+                        }));
+                      }}
+                      className="w-full mt-2"
+                    />
                   </div>
-                  <div className="flex justify-between text-[9px] font-bold text-gray-900 uppercase">
-                    <span>10k</span>
-                    <span>100k</span>
-                    <span>1500k</span>
-                    <span>5000k</span>
+                  <div>
+                    <label className="text-[10px] text-gray-500 uppercase">
+                      Maximum
+                    </label>
+                    <input
+                      type="range"
+                      min={priceLimits.min}
+                      max={priceLimits.max}
+                      value={priceFilter.max}
+                      onChange={(e) => {
+                        const value = Number(e.target.value);
+                        setPriceFilter((prev) => ({
+                          ...prev,
+                          max: Math.max(value, prev.min),
+                        }));
+                      }}
+                      className="w-full mt-2"
+                    />
                   </div>
+                </div>
+                <div className="flex justify-between text-[10px] font-semibold uppercase text-gray-700 mt-4">
+                  <span>{priceLimits.min}</span>
+                  <span>{priceLimits.max}</span>
                 </div>
               </div>
             </aside>

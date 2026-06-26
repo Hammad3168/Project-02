@@ -1,5 +1,6 @@
 import { Cart } from "../models/cart.js";
 import { Product } from "../models/product.js";
+import { User } from "../models/user.js";
 
 export const getCart = async (req, res) => {
   const userId = req.user._id;
@@ -16,6 +17,16 @@ export const getCart = async (req, res) => {
 
 export const addToCart = async (req, res) => {
   const userId = req.user._id;
+
+  // Check if user is verified
+  const user = await User.findById(userId);
+  if (!user?.isVarified) {
+    return res.status(400).json({
+      success: false,
+      message: "Please verify your email first before adding to cart",
+    });
+  }
+
   console.log(userId);
 
   const { productId } = req.body;

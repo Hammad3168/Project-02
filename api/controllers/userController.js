@@ -81,6 +81,12 @@ export const addFavorite = warpAsync(async (req, res) => {
       message: "User not found",
     });
   }
+  if (!user.isVarified) {
+    return res.status(400).json({
+      success: false,
+      message: "Please verify your email first",
+    });
+  }
   const isExist = user.favorites.includes(productId);
   if (isExist) {
     await User.findByIdAndUpdate(userId, { $pull: { favorites: productId } });
@@ -168,13 +174,14 @@ export const login = (req, res, next) => {
     if (!user) {
       return res.status(401).json({
         success: false,
-        message: "Invalid credancyls",
+        message: "Invalid credentials",
       });
     }
     if (user.isVarified !== true) {
       return res.status(400).json({
         success: false,
-        message: "please email varify first",
+        message: "Please verify your email first",
+        userId: user._id,
       });
     }
     req.login(user, (err) => {
@@ -189,6 +196,52 @@ export const login = (req, res, next) => {
     });
   })(req, res, next);
 };
+
+export const checkVerificationStatus = warpAsync(async (req, res) => {
+  const { userId } = req.body;
+  const user = await User.findById(userId);
+  if (!user) {
+    return res.status(400).json({
+      success: false,
+      message: "User Not Found",
+    });
+  }
+  res.status(200).json({
+    success: true,
+    isVerified: user.isVarified,
+    email: user.email,
+  });
+});
+
+export const verifyEmailByEmail = warpAsync(async (req, res) => {
+  const { email } = req.body;
+  const user = await User.findOne({ email });
+
+  if (!user) {
+    return res.status(400).json({
+      success: false,
+      message: "No account found with this email",
+    });
+  }
+
+  if (user.isVarified) {
+    return res.status(400).json({
+      success: false,
+      message: "This email is already verified. Please login instead.",
+    });
+  }
+
+  const otp = Math.floor(100000 + Math.random() * 900000).toString();
+  user.otp = otp;
+  await user.save();
+  await sendVarificationEmail(email, otp);
+
+  res.status(200).json({
+    success: true,
+    message: "OTP sent to your email. Please check your inbox.",
+    userId: user._id,
+  });
+});
 
 export const forgetPassword = warpAsync(async (req, res) => {
   const { email } = req.body;

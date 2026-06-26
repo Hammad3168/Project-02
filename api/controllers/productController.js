@@ -130,18 +130,34 @@ export const distroyProduct = async (req, res) => {
 };
 
 export const filterdProducts = warpAsync(async (req, res) => {
-  const { brand } = req.query;
-  console.log(brand);
-  // Pehle check karein ke brand aya bhi hai ya nahi
+  const { brand, minPrice, maxPrice } = req.query;
+
   const brandQuery = brand
     ? Array.isArray(brand)
-      ? brand
-      : brand.split(",")
+      ? brand.map((item) => item.trim()).filter(Boolean)
+      : brand
+          .split(",")
+          .map((item) => item.trim())
+          .filter(Boolean)
     : [];
 
-  const products = await Product.find(
-    brandQuery.length > 0 ? { brand: { $in: brandQuery } } : {},
-  );
+  const priceQuery = {};
+  const minValue = Number(minPrice);
+  const maxValue = Number(maxPrice);
+
+  if (!Number.isNaN(minValue)) {
+    priceQuery.$gte = minValue;
+  }
+  if (!Number.isNaN(maxValue)) {
+    priceQuery.$lte = maxValue;
+  }
+
+  const query = {
+    ...(brandQuery.length ? { brand: { $in: brandQuery } } : {}),
+    ...(Object.keys(priceQuery).length ? { price: priceQuery } : {}),
+  };
+
+  const products = await Product.find(query);
 
   res.status(200).json({
     success: true,

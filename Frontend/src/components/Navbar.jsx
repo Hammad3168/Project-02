@@ -55,7 +55,11 @@ export function Navbaar() {
       <Navbar fluid className="border-t-1">
         <NavbarBrand href="/">
           <div>
-            <IoLogoXing size={45} />
+            <img
+              className="w-10 h-10"
+              src="./src/assets/logo.png"
+              alt="logo Image"
+            />
           </div>
           <span className="self-center whitespace-nowrap text-xl font-bold dark:text-white">
             UrbanWear

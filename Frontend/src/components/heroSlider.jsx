@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 
 const images = [
-  "https://i.pinimg.com/1200x/4e/f1/6f/4ef16fe0fea3f5d8f2eff1a6d289e31f.jpg",
-  "https://i.pinimg.com/1200x/dd/82/95/dd829506ef10cf309686a4427abf3ac3.jpg",
-  "https://i.pinimg.com/1200x/ef/34/8e/ef348e9dae8873fb90360f3fadfb15b8.jpg",
-  "https://i.pinimg.com/1200x/4c/fc/d1/4cfcd13a3a7ea283e49096b3cbbcfe09.jpg",
+  "https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1463107971871-fbac9ddb920f?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1600&q=80",
 ];
 
 const HeroSlider = () => {
@@ -29,7 +29,7 @@ const HeroSlider = () => {
           <div key={index} className="min-w-full h-full">
             <img
               src={img}
-              className="w-full h-full object-fit"
+              className="w-full h-full object-cover"
               alt={`Slide ${index}`}
             />
           </div>
