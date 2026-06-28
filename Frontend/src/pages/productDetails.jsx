@@ -113,7 +113,7 @@ function productDetails() {
                 <div
                   key={i}
                   onClick={() => setMainImage(imageObj.url)}
-                  className="bg-white m-1  max-w-[90px] rounded-2xl overflow-hidden border-2 border-transparent hover:border-gray-300 cursor-pointer aspect-square bg-gray-100"
+                  className="bg-white m-1 max-h-[90px]   max-w-[90px] rounded-2xl overflow-hidden border-2 border-transparent hover:border-gray-300 cursor-pointer aspect-square bg-gray-100"
                 >
                   <img
                     src={imageObj.url}
@@ -126,12 +126,14 @@ function productDetails() {
           </div>
 
           {/* Right Side: Info Section */}
-          <div className="space-y-6 ">
+          <div className="space-y-6 mt-8 md:mt-0 ">
             <div>
               <span className="bg-gray-100 text-xs px-3 py-1 rounded-full text-gray-600">
                 {product.category}
               </span>
-              <h1 className="text-3xl font-bold mt-2">{product.name}</h1>
+              <h1 className=" text-lg md:text-3xl font-bold mt-2 ">
+                {product.name}
+              </h1>
               <p className="text-2xl font-semibold mt-2">Rs {product.price}</p>
             </div>
 

@@ -17,7 +17,7 @@ import {
 export function Footers() {
   return (
     <Footer>
-      <div className="w-full border border-gray-300">
+      <div className="w-full border border-gray-300 bg-[#f8f9fa]  ">
         <div className="grid w-full grid-cols-2 gap-8 px-6 py-8 md:grid-cols-3">
           <div>
             <FooterTitle title="Company" />

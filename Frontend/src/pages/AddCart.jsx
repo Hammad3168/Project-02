@@ -30,10 +30,10 @@ function AddCart() {
         <div className=" mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left: Product List */}
           <div className="lg:col-span-2 bg-white rounded-3xl p-6 shadow-sm border border-gray-400">
-            <div className="grid grid-cols-4 pb-4 border-b text-sm font-semibold text-gray-500">
+            <div className="grid grid-cols-1 md:grid-cols-4 pb-4 border-b text-sm font-semibold text-gray-500 gap-4 md:gap-0">
               <span>Product Code</span>
-              <span className="text-center">Quantity</span>
-              <span className="text-center">Total</span>
+              <span className="text-center md:text-left">Quantity</span>
+              <span className="text-center md:text-left">Total</span>
               <span className="text-right">Action</span>
             </div>
             {cart?.items.length ? (
@@ -41,7 +41,7 @@ function AddCart() {
                 {cart?.items?.map((item) => (
                   <div
                     key={item._id}
-                    className="grid grid-cols-4 items-center py-6 border-b last:border-0"
+                    className="grid grid-cols-1 md:grid-cols-4 items-center py-6 border-b last:border-0 gap-4 md:gap-0"
                   >
                     <div className="flex items-center gap-4">
                       <img
@@ -59,8 +59,8 @@ function AddCart() {
                       </div>
                     </div>
 
-                    <div className="flex justify-center">
-                      <div className="flex items-center border border-gray-300 rounded-full px-2 py-1 gap-3">
+                    <div className="flex justify-center md:justify-start">
+                      <div className="flex items-center border border-gray-300 rounded-full px-2 py-1 gap-3 min-w-[110px]">
                         <button
                           onClick={() => {
                             handleupdateQty(item.productId._id, "dec");
@@ -69,7 +69,7 @@ function AddCart() {
                         >
                           <AiOutlineMinus size={14} />
                         </button>
-                        <span className="font-semibold text-sm w-4 text-center">
+                        <span className="font-semibold text-sm w-6 text-center">
                           {item.quantity}
                         </span>
                         <button
@@ -112,14 +112,14 @@ function AddCart() {
           </div>
 
           {/* Right: Order Summary */}
-          <div className="bg-white rounded-3xl p-4 shadow-sm border border-gray-400 h-fit">
-            <h2 className="text-lg font-bold mb-e">Order Summary</h2>
+          <div className="bg-white rounded-3xl p-2 shadow-sm border border-gray-400 h-fit">
+            <h2 className="text-xl font-bold mb-e">Order Summary</h2>
 
             <div className="flex gap-4 mb-6">
               <input
                 type="text"
                 placeholder="Discount voucher"
-                className="flex-1 bg-gray-50 border border-gray-200 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
+                className="flex-1 w-auto bg-gray-50 border border-gray-200 rounded-full py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
               />
               <button className="border border-black rounded-full px-6 py-2 text-sm font-medium hover:bg-black hover:text-white transition-all">
                 Apply

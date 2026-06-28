@@ -10,6 +10,7 @@ import {
   NavbarLink,
   NavbarToggle,
 } from "flowbite-react";
+import logo from "../assets/logo.png";
 
 import { HiChevronDown } from "react-icons/hi";
 import { FaRegHeart } from "react-icons/fa";
@@ -52,14 +53,10 @@ export function Navbaar() {
           <span className="text-orange-600"> Rs.5000</span>
         </p>
       </div>
-      <Navbar fluid className="border-t-1">
+      <Navbar fluid className="border-t-1 bg-[#f8f9fa]">
         <NavbarBrand href="/">
           <div>
-            <img
-              className="w-10 h-10"
-              src="./src/assets/logo.png"
-              alt="logo Image"
-            />
+            <img className="w-10 h-10" src={logo} alt="logo" />
           </div>
           <span className="self-center whitespace-nowrap text-xl font-bold dark:text-white">
             UrbanWear
